@@ -1,0 +1,20 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Add Patient</h2>
+
+<form method="POST">
+    <input type="text" name="name" placeholder="Name" class="form-control mb-2" required>
+    <input type="number" name="age" placeholder="Age" class="form-control mb-2" required>
+    
+    <select name="gender" class="form-control mb-2">
+        <option>Male</option>
+        <option>Female</option>
+    </select>
+
+    <input type="text" name="disease" placeholder="Disease" class="form-control mb-2" required>
+
+    <button class="btn btn-primary">Add</button>
+</form>
+
+{% endblock %}

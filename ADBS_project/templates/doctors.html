@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<h2>Doctors</h2>
+
+<input type="text" id="searchInput" onkeyup="searchTable('searchInput','doctorTable')" placeholder="Search..." class="form-control mb-3">
+
+<a href="/add_doctor" class="btn btn-success mb-2">Add Doctor</a>
+
+<table class="table table-bordered" id="doctorTable">
+    <tr>
+        <th>Name</th><th>Specialization</th><th>Phone</th><th>Actions</th>
+    </tr>
+
+    {% for d in doctors %}
+    <tr>
+        <td>{{d.name}}</td>
+        <td>{{d.specialization}}</td>
+        <td>{{d.phone}}</td>
+        <td>
+            <a href="/delete_doctor/{{d.id}}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
